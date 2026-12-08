@@ -1,0 +1,15 @@
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: buildozer
+        uses: ArtemSBulgakov/buildozer-action@v1
+        with:
+          buildozer_version: master
+          command: buildozer -v android debug
+      - uses: actions/upload-artifact@v4
+        with:
+          path: ${{ steps.buildozer.outputs.filename }}
