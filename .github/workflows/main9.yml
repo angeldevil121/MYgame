@@ -1,0 +1,16 @@
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: digreatbrian/buildozer-action@v2
+        with:
+          buildozer-cmd: buildozer -v android debug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: ./bin/*.apk
